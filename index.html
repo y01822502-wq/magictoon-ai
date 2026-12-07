@@ -1,0 +1,83 @@
+!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#090910">
+<title>MagicToon AI — Cartoon Studio</title>
+<style>
+:root{--bg:#090910;--panel:#131320;--panel2:#19192a;--line:#292940;--text:#f6f5ff;--muted:#aaa9c0;--purple:#9b70ff;--blue:#55c7ff;--pink:#ec79d8}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 80% 0%,#21163b 0,transparent 38%),var(--bg);color:var(--text);font:15px/1.5 Inter,system-ui,Arial,sans-serif}
+button,input,textarea,select{font:inherit}button{cursor:pointer}.shell{max-width:1180px;margin:auto;padding:22px}.top{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 0 24px;border-bottom:1px solid var(--line)}.brand{font-size:21px;font-weight:900;letter-spacing:1.2px}.brand span{color:var(--purple)}.tag{color:var(--muted);font-size:12px}.lang,.btn,.tab{border:1px solid var(--line);background:var(--panel);color:var(--text);border-radius:12px;padding:10px 14px}.hero{padding:34px 0 22px}.eyebrow{color:var(--blue);font-weight:700;letter-spacing:2px;font-size:11px}.hero h1{font-size:clamp(30px,6vw,54px);line-height:1.06;margin:10px 0}.gradient{background:linear-gradient(90deg,#fff,#b99aff,#67d5ff);background-clip:text;color:transparent}.hero p{color:var(--muted);max-width:650px}.grid{display:grid;grid-template-columns:1.2fr .8fr;gap:18px}.card{background:linear-gradient(145deg,rgba(25,25,42,.97),rgba(15,15,26,.97));border:1px solid var(--line);border-radius:20px;padding:20px;box-shadow:0 15px 50px #0003}.card h2,.card h3{margin:0 0 12px}.modes{display:flex;gap:8px;margin:14px 0}.tab.active{background:linear-gradient(100deg,#7047d9,#356fbd);border-color:transparent}.field{margin:14px 0}.field label{display:block;color:var(--muted);font-size:13px;margin-bottom:7px}textarea,input,select{width:100%;background:#0d0d18;border:1px solid var(--line);border-radius:12px;padding:12px;color:var(--text);outline:none}textarea{min-height:112px;resize:vertical}.row{display:grid;grid-template-columns:1fr 1fr;gap:12px}.primary{background:linear-gradient(100deg,#8658ed,#347dc7);border:0;color:white;border-radius:13px;padding:13px 18px;font-weight:800;width:100%;box-shadow:0 8px 25px #7047d944}.secondary{background:#222238;border:1px solid var(--line);color:white;border-radius:12px;padding:10px 14px}.muted{color:var(--muted)}.preview{min-height:260px;border:1px dashed #51466e;border-radius:16px;background:radial-gradient(circle at 50% 35%,#47306a,#19152c 48%,#10101b);display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:22px}.orb{font-size:66px;filter:drop-shadow(0 0 20px #a978ff88)}.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}.chip{font-size:12px;color:#d8d4eb;background:#25233a;border:1px solid #393451;padding:6px 10px;border-radius:30px}.section{margin-top:18px}.tools{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}.tool{background:var(--panel);border:1px solid var(--line);border-radius:15px;padding:15px;text-align:left;color:var(--text)}.tool b{display:block;margin:7px 0 3px}.tool small{color:var(--muted)}.status{font-size:13px;color:#a9e7c2;margin-top:12px;min-height:22px}.notice{font-size:12px;color:var(--muted);border-top:1px solid var(--line);margin-top:24px;padding-top:15px}.project{display:flex;justify-content:space-between;gap:12px;align-items:center;padding:12px 0;border-bottom:1px solid var(--line)}.project:last-child{border:0}.pill{font-size:11px;border-radius:30px;padding:4px 8px;background:#2a2442;color:#c9b7ff}
+@media(max-width:760px){.shell{padding:15px}.grid{grid-template-columns:1fr}.tools{grid-template-columns:1fr 1fr}.hero{padding-top:25px}.card{padding:16px}}@media(max-width:420px){.tools{grid-template-columns:1fr}.row{grid-template-columns:1fr}.brand{font-size:17px}}
+</style>
+</head>
+<body>
+<div class="shell">
+<header class="top">
+ <div><div class="brand">MAGIC<span>TOON</span> AI</div><div class="tag" data-i18n="tag">Твоя AI-студия мультфильмов</div></div>
+ <button class="lang" id="langBtn">🇬🇧 English</button>
+</header>
+<section class="hero">
+ <div class="eyebrow">AI CARTOON CREATION STUDIO</div>
+ <h1><span data-i18n="headline1">Преврати идею в</span><br><span class="gradient" data-i18n="headline2">мультфильм</span></h1>
+ <p data-i18n="intro">Создавай истории, персонажей и раскадровки в одной студии. Начни с идеи — MagicToon AI поможет подготовить проект.</p>
+</section>
+<div class="grid">
+ <section class="card">
+  <h2 data-i18n="createTitle">🎬 Создать мультфильм</h2>
+  <div class="modes"><button class="tab active" id="autoTab" data-i18n="auto">AUTO CREATE</button><button class="tab" id="proTab">PRO STUDIO</button></div>
+  <div class="field"><label data-i18n="ideaLabel">Опиши свою идею</label><textarea id="idea" placeholder="Например: маленький дракон находит волшебную карту..."></textarea></div>
+  <div class="row">
+   <div class="field"><label data-i18n="styleLabel">Стиль</label><select id="style"><option>3D Cartoon</option><option>2D Animation</option><option>Anime-inspired</option><option>Clay animation</option></select></div>
+   <div class="field"><label data-i18n="durationLabel">Длительность</label><select id="duration"><option>20 seconds</option><option>30 seconds</option><option>60 seconds</option></select></div>
+  </div>
+  <div class="row">
+   <div class="field"><label data-i18n="formatLabel">Формат</label><select><option>9:16 — Shorts / TikTok</option><option>16:9 — YouTube</option><option>1:1 — Square</option></select></div>
+   <div class="field"><label data-i18n="voiceLabel">Язык озвучки</label><select><option>English</option><option>Русский</option></select></div>
+  </div>
+  <button class="primary" id="createBtn" data-i18n="createBtn">✨ Создать план мультфильма</button>
+  <div class="status" id="status" aria-live="polite"></div>
+ </section>
+ <aside class="card">
+  <h3 data-i18n="previewTitle">Предпросмотр проекта</h3>
+  <div class="preview"><div class="orb">🎞️</div><b data-i18n="previewEmpty">Твоя история начнётся здесь</b><p class="muted" data-i18n="previewHint">Введи идею и создай первый план сцен.</p></div>
+  <div class="chips"><span class="chip">3D Characters</span><span class="chip">Storyboards</span><span class="chip">9:16 Video</span></div>
+  <div class="notice" data-i18n="disclaimer">Демо-интерфейс: генерация сценариев, изображений, голоса и видео появится после подключения соответствующих AI-сервисов. Сейчас кнопка создаёт примерный план сцен прямо в браузере.</div>
+ </aside>
+</div>
+<section class="section card">
+ <h2 data-i18n="studioTitle">✨ Инструменты студии</h2>
+ <div class="tools">
+  <button class="tool" data-tool="script"><span>✍️</span><b data-i18n="script">AI Script</b><small data-i18n="scriptDesc">Идеи и сценарии</small></button>
+  <button class="tool" data-tool="character"><span>🐻</span><b data-i18n="character">Character Creator</b><small data-i18n="characterDesc">Дизайн героев</small></button>
+  <button class="tool" data-tool="video"><span>🎥</span><b data-i18n="video">AI Video</b><small data-i18n="videoDesc">Анимация сцен</small></button>
+  <button class="tool" data-tool="voice"><span>🎙️</span><b data-i18n="voiceTool">AI Voice</b><small data-i18n="voiceDesc">Озвучка персонажей</small></button>
+  <button class="tool" data-tool="subtitles"><span>💬</span><b data-i18n="subtitles">Subtitles</b><small data-i18n="subtitlesDesc">Текст и субтитры</small></button>
+  <button class="tool" data-tool="projects"><span>📁</span><b data-i18n="projects">My Projects</b><small data-i18n="projectsDesc">Твои истории</small></button>
+ </div>
+</section>
+<section class="section card">
+ <h3 data-i18n="projectsTitle">📁 Мои проекты</h3>
+ <div id="projectsList" class="muted" data-i18n="noProjects">Пока нет проектов. Создай план мультфильма, чтобы он появился здесь.</div>
+</section>
+<footer class="notice">MAGICTOON AI · <span data-i18n="footer">Творчество начинается с идеи.</span></footer>
+</div>
+<script>
+const translations={
+ru:{tag:"Твоя AI-студия мультфильмов",headline1:"Преврати идею в",headline2:"мультфильм",intro:"Создавай истории, персонажей и раскадровки в одной студии. Начни с идеи — MagicToon AI поможет подготовить проект.",createTitle:"🎬 Создать мультфильм",auto:"AUTO CREATE",ideaLabel:"Опиши свою идею",styleLabel:"Стиль",durationLabel:"Длительность",formatLabel:"Формат",voiceLabel:"Язык озвучки",createBtn:"✨ Создать план мультфильма",previewTitle:"Предпросмотр проекта",previewEmpty:"Твоя история начнётся здесь",previewHint:"Введи идею и создай первый план сцен.",disclaimer:"Демо-интерфейс: генерация сценариев, изображений, голоса и видео появится после подключения соответствующих AI-сервисов. Сейчас кнопка создаёт примерный план сцен прямо в браузере.",studioTitle:"✨ Инструменты студии",script:"AI Script",scriptDesc:"Идеи и сценарии",character:"Character Creator",characterDesc:"Дизайн героев",video:"AI Video",videoDesc:"Анимация сцен",voiceTool:"AI Voice",voiceDesc:"Озвучка персонажей",subtitles:"Subtitles",subtitlesDesc:"Текст и субтитры",projects:"My Projects",projectsDesc:"Твои истории",projectsTitle:"📁 Мои проекты",noProjects:"Пока нет проектов. Создай план мультфильма, чтобы он появился здесь.",footer:"Творчество начинается с идеи.",empty:"Сначала напиши идею мультфильма.",ready:"План сцен создан! Это демонстрация — AI-видео ещё не подключено.",pro:"Режим PRO STUDIO выбран. Здесь можно будет редактировать сцены после подключения редактора.",tool:"Этот раздел подготовлен для следующего этапа подключения AI-сервисов.",scene:"Сцена"},
+en:{tag:"Your AI cartoon studio",headline1:"Turn your idea into a",headline2:"cartoon",intro:"Create stories, characters and storyboards in one studio. Start with an idea — MagicToon AI helps prepare your project.",createTitle:"🎬 Create a cartoon",auto:"AUTO CREATE",ideaLabel:"Describe your idea",styleLabel:"Style",durationLabel:"Duration",formatLabel:"Format",voiceLabel:"Voice language",createBtn:"✨ Create storyboard plan",previewTitle:"Project preview",previewEmpty:"Your story starts here",previewHint:"Enter an idea and create your first scene plan.",disclaimer:"Demo interface: script, image, voice and video generation will be available after connecting the relevant AI services. For now, the button creates a sample scene plan in your browser.",studioTitle:"✨ Studio tools",script:"AI Script",scriptDesc:"Ideas and scripts",character:"Character Creator",characterDesc:"Character design",video:"AI Video",videoDesc:"Animate scenes",voiceTool:"AI Voice",voiceDesc:"Character voices",subtitles:"Subtitles",subtitlesDesc:"Text and captions",projects:"My Projects",projectsDesc:"Your stories",projectsTitle:"📁 My projects",noProjects:"No projects yet. Create a storyboard plan to see it here.",footer:"Creativity starts with an idea.",empty:"Write a cartoon idea first.",ready:"Storyboard plan created! This is a demo — AI video is not connected yet.",pro:"PRO STUDIO mode selected. Scene editing will be available after the editor is connected.",tool:"This section is prepared for the next step: connecting AI services.",scene:"Scene"}
+};
+let lang="ru",mode="auto",count=0;
+const $=id=>document.getElementById(id);
+function setLang(){document.documentElement.lang=lang;document.querySelectorAll("[data-i18n]").forEach(el=>{const k=el.dataset.i18n;if(translations[lang][k])el.textContent=translations[lang][k]});$("langBtn").textContent=lang==="ru"?"🇬🇧 English":"🇷🇺 Русский";$("idea").placeholder=lang==="ru"?"Например: маленький дракон находит волшебную карту...":"Example: a little dragon finds a magical map..."}
+$("langBtn").onclick=()=>{lang=lang==="ru"?"en":"ru";setLang()};
+$("autoTab").onclick=()=>{mode="auto";$("autoTab").classList.add("active");$("proTab").classList.remove("active")};
+$("proTab").onclick=()=>{mode="pro";$("proTab").classList.add("active");$("autoTab").classList.remove("active");$("status").textContent=translations[lang].pro};
+$("createBtn").onclick=()=>{const idea=$("idea").value.trim();if(!idea){$("status").textContent=translations[lang].empty;return}if(mode==="pro"){$("status").textContent=translations[lang].pro;return}
+count++;const list=$("projectsList");if(count===1)list.innerHTML="";const item=document.createElement("div");item.className="project";const name=document.createElement("b");name.textContent=idea.length>55?idea.slice(0,55)+"…":idea;const badge=document.createElement("span");badge.className="pill";badge.textContent="Storyboard demo";item.append(name,badge);list.prepend(item);
+const preview=document.querySelector(".preview");preview.innerHTML="";const icon=document.createElement("div");icon.className="orb";icon.textContent="🎬";const title=document.createElement("b");title.textContent=translations[lang].scene+" 1 — "+(idea.length>35?idea.slice(0,35)+"…":idea);const desc=document.createElement("p");desc.className="muted";desc.textContent=$("style").value+" · "+$("duration").value+" · 9:16";preview.append(icon,title,desc);$("status").textContent=translations[lang].ready};
+document.querySelectorAll("[data-tool]").forEach(btn=>btn.onclick=()=>{$("status").textContent=translations[lang].tool;window.scrollTo({top:document.body.scrollHeight,behavior:"smooth"})});
+setLang();
+</script>
+</body></html>
